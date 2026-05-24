@@ -1,141 +1,5 @@
-// Student extracurricular activities — colorful category cards for clubs, sports, arts, and more
-
-import type { ExtracurricularActivity } from '@/types'
-
-interface ActivityDisplay extends Omit<ExtracurricularActivity, 'id' | 'fileUrl'> {
-  id: string
-  emoji: string
-  bgClass: string
-  borderClass: string
-  textClass: string
-  badgeClass: string
-  day: string
-  time: string
-  joined: boolean
-}
-
-const activities: ActivityDisplay[] = [
-  {
-    id: '1',
-    category: 'Arts',
-    title: 'Arts & Crafts',
-    description: 'Draw, paint, and create!',
-    gradeLevel: 4,
-    emoji: '🎨',
-    bgClass: 'bg-pink-50',
-    borderClass: 'border-pink-200',
-    textClass: 'text-pink-700',
-    badgeClass: 'bg-pink-100 text-pink-700',
-    day: 'Tuesday',
-    time: '3:00 PM',
-    joined: true,
-  },
-  {
-    id: '2',
-    category: 'Sports',
-    title: 'Basketball',
-    description: 'Dribble, pass, and shoot!',
-    gradeLevel: 4,
-    emoji: '🏀',
-    bgClass: 'bg-orange-50',
-    borderClass: 'border-orange-200',
-    textClass: 'text-orange-700',
-    badgeClass: 'bg-orange-100 text-orange-700',
-    day: 'Monday',
-    time: '3:30 PM',
-    joined: false,
-  },
-  {
-    id: '3',
-    category: 'Science',
-    title: 'Science Club',
-    description: 'Experiments and discoveries!',
-    gradeLevel: 4,
-    emoji: '🔭',
-    bgClass: 'bg-blue-50',
-    borderClass: 'border-blue-200',
-    textClass: 'text-blue-700',
-    badgeClass: 'bg-blue-100 text-blue-700',
-    day: 'Wednesday',
-    time: '3:00 PM',
-    joined: true,
-  },
-  {
-    id: '4',
-    category: 'Reading',
-    title: 'Book Club',
-    description: 'Stories, adventures, and fun!',
-    gradeLevel: 4,
-    emoji: '📚',
-    bgClass: 'bg-violet-50',
-    borderClass: 'border-violet-200',
-    textClass: 'text-violet-700',
-    badgeClass: 'bg-violet-100 text-violet-700',
-    day: 'Thursday',
-    time: '3:00 PM',
-    joined: false,
-  },
-  {
-    id: '5',
-    category: 'Music',
-    title: 'School Band',
-    description: 'Play music with friends!',
-    gradeLevel: 4,
-    emoji: '🎵',
-    bgClass: 'bg-emerald-50',
-    borderClass: 'border-emerald-200',
-    textClass: 'text-emerald-700',
-    badgeClass: 'bg-emerald-100 text-emerald-700',
-    day: 'Friday',
-    time: '2:30 PM',
-    joined: false,
-  },
-  {
-    id: '6',
-    category: 'Math',
-    title: 'Math Wizards',
-    description: 'Numbers, puzzles, and games!',
-    gradeLevel: 4,
-    emoji: '🧮',
-    bgClass: 'bg-amber-50',
-    borderClass: 'border-amber-200',
-    textClass: 'text-amber-700',
-    badgeClass: 'bg-amber-100 text-amber-700',
-    day: 'Tuesday',
-    time: '3:30 PM',
-    joined: true,
-  },
-  {
-    id: '7',
-    category: 'Sports',
-    title: 'Badminton',
-    description: 'Smash and rally!',
-    gradeLevel: 4,
-    emoji: '🏸',
-    bgClass: 'bg-sky-50',
-    borderClass: 'border-sky-200',
-    textClass: 'text-sky-700',
-    badgeClass: 'bg-sky-100 text-sky-700',
-    day: 'Friday',
-    time: '3:00 PM',
-    joined: false,
-  },
-  {
-    id: '8',
-    category: 'Performance',
-    title: 'Drama Club',
-    description: 'Act, sing, and perform!',
-    gradeLevel: 4,
-    emoji: '🎭',
-    bgClass: 'bg-rose-50',
-    borderClass: 'border-rose-200',
-    textClass: 'text-rose-700',
-    badgeClass: 'bg-rose-100 text-rose-700',
-    day: 'Wednesday',
-    time: '3:30 PM',
-    joined: false,
-  },
-]
+import Link from 'next/link'
+import { activities } from '@/lib/activities-data'
 
 const joinedCount = activities.filter((a) => a.joined).length
 
@@ -158,29 +22,31 @@ export default function StudentActivities() {
         </div>
       </div>
 
-      {/* Joined activities highlight */}
+      {/* Joined activities */}
       {joinedCount > 0 && (
         <div>
           <h3 className="mb-3 text-base font-bold text-gray-700">I&apos;m In! ✅</h3>
           <div className="grid gap-4 sm:grid-cols-3">
-            {activities
-              .filter((a) => a.joined)
-              .map((activity) => (
-                <div
-                  key={activity.id}
-                  className={`rounded-3xl border-2 p-5 ${activity.bgClass} ${activity.borderClass}`}
-                >
-                  <span className="text-4xl leading-none">{activity.emoji}</span>
-                  <h4 className={`mt-3 font-black ${activity.textClass}`}>{activity.title}</h4>
-                  <p className="mt-0.5 text-sm text-gray-600">{activity.description}</p>
-                  <p className="mt-2 text-xs text-gray-500">
-                    {activity.day} · {activity.time}
-                  </p>
-                  <span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${activity.badgeClass}`}>
+            {activities.filter((a) => a.joined).map((activity) => (
+              <Link
+                key={activity.id}
+                href={`/student/activities/${activity.id}`}
+                className={`rounded-3xl border-2 p-5 block transition-shadow hover:shadow-md ${activity.bgClass.replace('bg-', 'bg-').replace('500', '50')} ${activity.borderClass}`}
+              >
+                <span className="text-4xl leading-none">{activity.emoji}</span>
+                <h4 className={`mt-3 font-black ${activity.textClass}`}>{activity.title}</h4>
+                <p className="mt-0.5 text-sm text-gray-600">{activity.description}</p>
+                <p className="mt-2 text-xs text-gray-500">
+                  {activity.day} · {activity.time}
+                </p>
+                <div className="mt-3 flex items-center justify-between">
+                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${activity.badgeClass}`}>
                     {activity.category}
                   </span>
+                  <span className="text-xs font-semibold text-gray-400">View details →</span>
                 </div>
-              ))}
+              </Link>
+            ))}
           </div>
         </div>
       )}
@@ -189,26 +55,26 @@ export default function StudentActivities() {
       <div>
         <h3 className="mb-3 text-base font-bold text-gray-700">All Activities 🌈</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {activities
-            .filter((a) => !a.joined)
-            .map((activity) => (
-              <div
-                key={activity.id}
-                className="rounded-3xl border-2 border-gray-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <span className="text-4xl leading-none">{activity.emoji}</span>
-                <h4 className="mt-3 font-black text-gray-900">{activity.title}</h4>
-                <p className="mt-0.5 text-sm text-gray-500">{activity.description}</p>
-                <p className="mt-2 text-xs text-gray-400">
-                  {activity.day} · {activity.time}
-                </p>
-                <span
-                  className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${activity.badgeClass}`}
-                >
+          {activities.filter((a) => !a.joined).map((activity) => (
+            <Link
+              key={activity.id}
+              href={`/student/activities/${activity.id}`}
+              className="rounded-3xl border-2 border-gray-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md block"
+            >
+              <span className="text-4xl leading-none">{activity.emoji}</span>
+              <h4 className="mt-3 font-black text-gray-900">{activity.title}</h4>
+              <p className="mt-0.5 text-sm text-gray-500">{activity.description}</p>
+              <p className="mt-2 text-xs text-gray-400">
+                {activity.day} · {activity.time}
+              </p>
+              <div className="mt-3 flex items-center justify-between">
+                <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${activity.badgeClass}`}>
                   {activity.category}
                 </span>
+                <span className="text-xs font-semibold text-gray-400">View details →</span>
               </div>
-            ))}
+            </Link>
+          ))}
         </div>
       </div>
     </div>

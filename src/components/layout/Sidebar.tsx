@@ -41,6 +41,7 @@ const NAV_ITEMS: Record<UserRole, NavItem[]> = {
     { label: 'My Grades', href: '/student/grades', icon: '⭐' },
     { label: 'Deadlines', href: '/student/deadlines', icon: '📅' },
     { label: 'Activities', href: '/student/activities', icon: '🎯' },
+    { label: 'Extra Credits', href: '/student/extra-credits', icon: '✨' },
   ],
 }
 
